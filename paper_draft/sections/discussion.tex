@@ -1,0 +1,20 @@
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:total} and \ref{thm:determinism} separate two issues that are often conflated in automated reasoning systems: semantic content and service behavior. Semantic validity still comes from ETP's proving and model-finding pipeline \cite{bolan2025etp}; our contribution is a mathematically explicit service layer that guarantees a boolean output for every canonical pair in the pinned snapshot.
+
+Compared with edge-list-only lookup, the full matrix view eliminates runtime ambiguity about absent entries. Compared with ATP-at-inference, it offers predictable latency and removes solver-parameter instability from Stage~1 production paths. This aligns with the broader trend of combining symbolic resources with model guidance rather than replacing one with the other \cite{berlioz2026latent}.
+
+The main caveat is snapshot dependence. Our guarantees are statements about the specific file \texttt{2024-11-10-outcomes.json.zip}. If future snapshots revise statuses, all counts and potentially some outputs may change. Reproducibility therefore requires version pinning and artifact hashing.
+
+A second caveat is policy semantics: mapping \texttt{unknown} to \texttt{False} enforces totality for competition format, but it does not prove non-implication in the underlying mathematics. This is a decision-policy convention, not a theorem of universal algebra.
+
+These observations suggest several open directions.
+\begin{conjecture}[Snapshot stability rate]
+For consecutive ETP snapshots with growing proof coverage, the fraction of query pairs whose Stage~1 booleans change converges to $0$.
+\end{conjecture}
+
+\begin{conjecture}[Explainability lift]
+Augmenting lookup outputs with linked proof objects or countermodels improves human trust calibration without degrading Stage~1 accuracy.
+\end{conjecture}
+
+Possible generalizations include tri-state outputs when allowed, finite-vs-general implication toggles, and automatic provenance reporting (status class, source artifact, and optional witness link) for each answer.

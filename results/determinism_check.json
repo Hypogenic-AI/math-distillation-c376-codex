@@ -1,0 +1,4 @@
+{
+  "metrics_stable_sha256": "4d301f5a7e8039c3ff0d9ba58b0e6df7715fcd583c182a173746bae0ed30966c",
+  "note": "Re-run this script and compare hash to verify deterministic logical outputs."
+}

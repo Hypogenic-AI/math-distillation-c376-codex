@@ -1,0 +1,42 @@
+[
+  {
+    "lhs_input": "E4",
+    "rhs_input": "E3",
+    "lhs": "Equation4",
+    "rhs": "Equation3",
+    "status": "explicit_proof_true",
+    "implies": true
+  },
+  {
+    "lhs_input": "Equation4",
+    "rhs_input": "Equation3",
+    "lhs": "Equation4",
+    "rhs": "Equation3",
+    "status": "explicit_proof_true",
+    "implies": true
+  },
+  {
+    "lhs_input": "4",
+    "rhs_input": "3",
+    "lhs": "Equation4",
+    "rhs": "Equation3",
+    "status": "explicit_proof_true",
+    "implies": true
+  },
+  {
+    "lhs_input": "x = x * y",
+    "rhs_input": "x = x * x",
+    "lhs": "Equation4",
+    "rhs": "Equation3",
+    "status": "explicit_proof_true",
+    "implies": true
+  },
+  {
+    "lhs_input": "x=x.y",
+    "rhs_input": "x=x*x",
+    "lhs": "Equation4",
+    "rhs": "Equation3",
+    "status": "explicit_proof_true",
+    "implies": true
+  }
+]

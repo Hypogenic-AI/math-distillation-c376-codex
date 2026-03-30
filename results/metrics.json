@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "dataset": "code/equational_theories/data/2024-11-10-outcomes.json.zip",
+  "num_equations": 4694,
+  "total_pairs": 22033636,
+  "coverage": 1.0,
+  "status_counts": {
+    "implicit_proof_true": 8167622,
+    "explicit_proof_false": 586845,
+    "implicit_proof_false": 13268322,
+    "explicit_proof_true": 10657,
+    "explicit_conjecture_false": 61,
+    "implicit_conjecture_false": 125,
+    "unknown": 4
+  },
+  "boolean_counts": {
+    "true": 8178279,
+    "false": 13855357
+  },
+  "example_E4_implies_E3": {
+    "status": "explicit_proof_true",
+    "implies": true
+  },
+  "mean_latency_ms": 0.006349842250347138
+}

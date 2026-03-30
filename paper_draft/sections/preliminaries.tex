@@ -1,0 +1,54 @@
+\section{Preliminaries}\label{sec:preliminaries}
+
+We work in the language of one binary operation. Standard equational-logic background is assumed from \cite{birkhoff1944,burris1981}.
+
+\begin{definition}[Magma]
+A \emph{magma} is a pair $(M,\ast)$ where $M$ is a nonempty set and $\ast : M\times M \to M$ is a binary operation.
+\end{definition}
+
+\begin{definition}[Equation and implication]
+An \emph{equation} is a universally quantified identity $s=t$ between terms in variables built from $\ast$. For equations $E_1,E_2$, we write $E_1 \models E_2$ if every magma satisfying $E_1$ also satisfies $E_2$.
+\end{definition}
+
+The ETP snapshot used here contains a canonical index set
+\[
+\mathcal{E} = \{\mathrm{Equation}1,\dots,\mathrm{Equation}4694\}
+\]
+and an outcomes matrix
+\[
+\mathsf{O}:\mathcal{E}\times\mathcal{E}\to\Sigma,
+\]
+where
+\[
+\Sigma = \{\texttt{implicit\_proof\_true},\texttt{explicit\_proof\_true},\texttt{implicit\_proof\_false},\texttt{explicit\_proof\_false},\texttt{implicit\_conjecture\_false},\texttt{explicit\_conjecture\_false},\texttt{unknown}\}.
+\]
+
+\begin{definition}[Accepted query class and canonical parser]
+Let $\mathcal{Q}$ be the set of accepted user inputs to the local parser, including canonical IDs (such as \texttt{Equation4}, \texttt{E4}, and numeric aliases) and equation strings in supported syntax variants. The parser induces a function
+\[
+\pi: \mathcal{Q} \to \mathcal{E}.
+\]
+For a pair query $(q_1,q_2)\in\mathcal{Q}^2$, the corresponding canonical pair is $(\pi(q_1),\pi(q_2))$.
+\end{definition}
+
+\begin{definition}[Stage~1 boolean policy]
+Define $\beta:\Sigma\to\{\mathbf{T},\mathbf{F}\}$ by
+\[
+\beta(s)=
+\begin{cases}
+\mathbf{T}, & s \text{ ends with } \texttt{\_true},\\
+\mathbf{F}, & s \text{ ends with } \texttt{\_false},\\
+\mathbf{F}, & s=\texttt{unknown}.
+\end{cases}
+\]
+\end{definition}
+
+\begin{definition}[Stage~1 decision function]
+The Stage~1 solver is the map
+\[
+\mathsf{D}:\mathcal{Q}\times\mathcal{Q}\to\{\mathbf{T},\mathbf{F}\},\qquad
+\mathsf{D}(q_1,q_2)\coloneqq \beta\bigl(\mathsf{O}(\pi(q_1),\pi(q_2))\bigr).
+\]
+\end{definition}
+
+We use the verified counts from \texttt{results/metrics.json}: total ordered pairs $22{,}033{,}636$, status histogram, boolean histogram, and latency benchmark.

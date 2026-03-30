@@ -1,0 +1,23 @@
+Stage 1 Cheatsheet: Equational Implication over Magmas
+
+Task
+- Input: Equation 1 and Equation 2.
+- Output: exactly one boolean answer: `True` if Equation 1 implies Equation 2, else `False`.
+
+Normalization
+- Accept IDs: `EquationN`, `E_N`, `E N`, `EN`, or integer `N`.
+- Accept equation strings with `*`, `.`, or `◇` as magma operation.
+- Canonicalize equation strings to ETP equation IDs before lookup.
+
+Decision Rule
+- Look up implication status for (Equation1 -> Equation2) in the ETP outcomes matrix.
+- If status suffix is `_true`, answer `True`.
+- If status suffix is `_false`, answer `False`.
+- If status is `unknown`, answer `False` (Stage 1 requires a boolean).
+
+Output format
+- Return only `True` or `False`.
+- No extra explanation unless explicitly requested.
+
+Example
+- `x = x * y` implies `x = x * x`  ->  `True`.

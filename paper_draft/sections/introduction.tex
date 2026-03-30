@@ -1,0 +1,18 @@
+\section{Introduction}
+
+Equational implication over magmas is a concrete test of whether automated mathematical systems can provide reliable decisions rather than plausible text. In the Stage~1 setting of the Mathematics Distillation challenge, each query asks whether one equation implies another, and the required output is strictly \texttt{True} or \texttt{False}. This turns a classical universal-algebra entailment question into a high-precision systems requirement.
+
+The Equational Theories Project (ETP) provides the critical substrate for this task. It reports large-scale implication and non-implication outcomes for canonical magma equations and combines ATP search, model construction, and formal verification workflows \cite{bolan2025etp,etp_repo}. In parallel, representation-learning work on equational theories shows that implication structure can be captured geometrically and used for guidance \cite{berlioz2026latent}. These advances motivate a practical question: can we convert the available formal outcomes into a deterministic Stage~1 boolean service for arbitrary user equation formats?
+
+The gap is operational rather than foundational. Prior work provides implication data and proof tooling, but Stage~1 demands a reproducible bridge from raw equation strings or ID aliases to strict booleans. Without this bridge, inference-time ATP calls introduce latency and incompleteness, and edge-list-only lookup can miss statuses that are present in a full matrix view.
+
+We address this gap with a canonical parse-plus-lookup architecture over the local snapshot \texttt{2024-11-10-outcomes.json.zip}. Informally, our contributions are as follows.
+\begin{itemize}[leftmargin=1.4em]
+\item We formalize a Stage~1 decision map from accepted query strings to booleans via canonical IDs and status mapping.
+\item We prove totality and full coverage on all $4694^2 = 22{,}033{,}636$ ordered canonical pairs under an explicit policy for \texttt{unknown} statuses.
+\item We verify deterministic reproducibility and microsecond-scale latency with saved artifacts.
+\end{itemize}
+
+Our proofs use finite-set reasoning over the fixed snapshot and explicit function composition. This complements general equational logic background \cite{birkhoff1944,burris1981} by providing an executable decision layer for the specific benchmark setting.
+
+The paper is organized as follows. Section~\ref{sec:preliminaries} introduces notation and formal definitions. Section~\ref{sec:main-results} contains theorem statements, proofs, examples, and computational summaries. Section~\ref{sec:discussion} discusses implications and open directions, and Section~\ref{sec:conclusion} concludes.

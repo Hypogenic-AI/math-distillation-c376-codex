@@ -1,0 +1,117 @@
+\section{Main Results}\label{sec:main-results}
+
+We first establish totality and then derive coverage and determinism consequences.
+
+\begin{lemma}[Policy map is total and boolean-valued]\label{lem:beta-total}
+The map $\beta:\Sigma\to\{\mathbf{T},\mathbf{F}\}$ is well-defined and total.
+\end{lemma}
+
+\begin{proof}
+The set $\Sigma$ has seven explicitly enumerated status strings. For each element of $\Sigma$, one of the three branches in the definition of $\beta$ applies: suffix \texttt{\_true}, suffix \texttt{\_false}, or the literal status \texttt{unknown}. The branches are mutually exclusive on $\Sigma$ and each branch outputs exactly one element of $\{\mathbf{T},\mathbf{F}\}$. Hence $\beta$ is well-defined and total.\qedhere
+\end{proof}
+
+\begin{lemma}[Outcome matrix totality on canonical pairs]\label{lem:matrix-total}
+For every $(E_i,E_j)\in\mathcal{E}\times\mathcal{E}$, the value $\mathsf{O}(E_i,E_j)$ exists and belongs to $\Sigma$.
+\end{lemma}
+
+\begin{proof}
+The snapshot stores a square matrix with $4694$ rows and row length $4694$ for every row, and no missing entries. Therefore each ordered pair in $\mathcal{E}\times\mathcal{E}$ indexes exactly one stored status. The recorded status alphabet in the metrics artifact is exactly $\Sigma$, so each retrieved value lies in $\Sigma$.\qedhere
+\end{proof}
+
+\begin{theorem}[Total Stage~1 decision map]\label{thm:total}
+Assume $q_1,q_2\in\mathcal{Q}$ are accepted by the canonical parser. Then $\mathsf{D}(q_1,q_2)$ is uniquely defined in $\{\mathbf{T},\mathbf{F}\}$.
+\end{theorem}
+
+\begin{proof}
+Because $q_1,q_2\in\mathcal{Q}$, the parser returns canonical IDs $\pi(q_1),\pi(q_2)\in\mathcal{E}$. By Lemma~\ref{lem:matrix-total}, $\mathsf{O}(\pi(q_1),\pi(q_2))\in\Sigma$ exists uniquely. By Lemma~\ref{lem:beta-total}, applying $\beta$ to that status yields a unique boolean. Therefore $\mathsf{D}(q_1,q_2)$ is uniquely defined in $\{\mathbf{T},\mathbf{F}\}$.\qedhere
+\end{proof}
+
+\begin{corollary}[Exhaustive coverage and exact counts]\label{cor:counts}
+On the full canonical grid $\mathcal{E}\times\mathcal{E}$, the solver has coverage $1.0$ with
+\[
+\#\mathsf{D}^{-1}(\mathbf{T})=8{,}178{,}279,
+\qquad
+\#\mathsf{D}^{-1}(\mathbf{F})=13{,}855{,}357.
+\]
+In particular,
+\[
+8{,}178{,}279 + 13{,}855{,}357 = 22{,}033{,}636 = 4694^2.
+\]
+\end{corollary}
+
+\begin{proof}
+The status counts reported in the verified metrics are
+\begin{align*}
+&8{,}167{,}622\;\texttt{implicit\_proof\_true}
++10{,}657\;\texttt{explicit\_proof\_true} \\
+&= 8{,}178{,}279 \quad\text{(true outputs),}
+\end{align*}
+and
+\begin{align*}
+&13{,}268{,}322\;\texttt{implicit\_proof\_false}
++586{,}845\;\texttt{explicit\_proof\_false}\\
+&\quad +125\;\texttt{implicit\_conjecture\_false}
++61\;\texttt{explicit\_conjecture\_false}
++4\;\texttt{unknown} \\
+&=13{,}855{,}357 \quad\text{(false outputs).}
+\end{align*}
+The sum equals the total number of ordered pairs $4694^2=22{,}033{,}636$, so every pair receives exactly one boolean output; hence coverage is $1.0$.\qedhere
+\end{proof}
+
+\begin{proposition}[Necessity of explicit \texttt{unknown} handling]\label{prop:unknown}
+If the policy map is defined only on statuses with suffix \texttt{\_true} or \texttt{\_false}, then the induced decision function on $\mathcal{E}\times\mathcal{E}$ is not total.
+\end{proposition}
+
+\begin{proof}
+The snapshot contains four entries with status \texttt{unknown}. Under the restricted policy, these four statuses are outside the domain of the boolean map, so the function value is undefined on those four canonical pairs. Therefore the induced decision function is partial, not total.\qedhere
+\end{proof}
+
+\begin{theorem}[Determinism under fixed artifacts]\label{thm:determinism}
+Fix (i) the parser implementation, (ii) the snapshot file \texttt{2024-11-10-outcomes.json.zip}, and (iii) the policy $\beta$. Then repeated evaluations of $\mathsf{D}$ on the same accepted query pair return the same boolean output.
+\end{theorem}
+
+\begin{proof}
+With fixed parser code, $\pi(q)$ is a deterministic function of input string $q$. With a fixed snapshot file, matrix lookup $\mathsf{O}(E_i,E_j)$ is deterministic for each index pair. By Definition of $\beta$, status-to-boolean mapping is deterministic. Therefore the composition
+\[
+(q_1,q_2)\mapsto \pi(q_1),\pi(q_2)\mapsto \mathsf{O}(\pi(q_1),\pi(q_2))\mapsto\beta(\cdot)
+\]
+is deterministic. Empirically, the stable metrics hash
+\[
+\texttt{4d301f5a7e8039c3ff0d9ba58b0e6df7715fcd583c182a173746bae0ed30966c}
+\]
+confirms reproducibility across reruns of the analysis pipeline.
+\end{proof}
+
+\begin{example}[Prompt example and syntax variants]
+The following inputs all map to the canonical implication $\mathrm{Equation4}\Rightarrow\mathrm{Equation3}$:
+\[
+(\texttt{E4},\texttt{E3}),\quad (\texttt{4},\texttt{3}),\quad
+(\texttt{x = x * y},\texttt{x = x * x}),\quad
+(\texttt{x=x.y},\texttt{x=x*x}).
+\]
+In each case the matrix status is \texttt{explicit\_proof\_true}, hence $\mathsf{D}=\mathbf{T}$.
+\end{example}
+
+\begin{remark}[Latency and deployment significance]
+A random-ID benchmark over 10,000 trials reports mean latency $0.00635$ ms per query after loading. This supports using lookup as the default Stage~1 inference backend, reserving ATP or model-search tools for explanatory modes beyond strict boolean output.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Stage~1 exhaustive evaluation on the local ETP snapshot.}
+\label{tab:core-metrics}
+\begin{tabular}{lcccc}
+\toprule
+Method & Coverage & True count & False count & Mean latency (ms) \\
+\midrule
+Canonical parse + matrix lookup & 1.0000 & 8,178,279 & 13,855,357 & 0.00635 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/status_distribution.png}
+\caption{Status distribution over all $22{,}033{,}636$ ordered equation pairs.}
+\label{fig:status-distribution}
+\end{figure}
